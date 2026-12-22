@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-script: var(--font-great-vibes), cursive;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #18181b;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ==================== WEDDING CINEMATIC ANIMATIONS ==================== */
+
+@keyframes wedding-fall-sway {
+  0% {
+    transform: translate3d(0, -12%, 0) rotateZ(0deg) rotateY(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--p-opacity, 0.85);
+  }
+  35% {
+    transform: translate3d(var(--sway-x, 26px), 32vh, 0) rotateZ(110deg) rotateY(160deg);
+  }
+  65% {
+    transform: translate3d(calc(var(--sway-x, 26px) * -0.8), 68vh, 0) rotateZ(240deg) rotateY(300deg);
+  }
+  88% {
+    opacity: var(--p-opacity, 0.85);
+  }
+  100% {
+    transform: translate3d(calc(var(--sway-x, 26px) * 0.5), 112vh, 0) rotateZ(360deg) rotateY(420deg);
+    opacity: 0;
+  }
+}
+
+@keyframes wedding-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wedding-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes wedding-twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.75) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(22deg);
+  }
+}
+
+@keyframes wedding-ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes wedding-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes wedding-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+@keyframes wedding-story-flip {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) rotateY(-14deg) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateY(0deg) scale(1);
+  }
+}
+
+.animate-wedding-fall {
+  animation: wedding-fall-sway var(--fall-duration, 10s) ease-in-out infinite;
+  animation-delay: var(--fall-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-spin-slow {
+  animation: wedding-spin-slow 10s linear infinite;
+}
+
+.animate-halo-spin {
+  animation: wedding-spin-slow 24s linear infinite;
+}
+
+.animate-halo-spin-reverse {
+  animation: wedding-spin-reverse 30s linear infinite;
+}
+
+.animate-wedding-twinkle {
+  animation: wedding-twinkle 2.8s ease-in-out infinite;
+}
+
+.animate-ken-burns {
+  animation: wedding-ken-burns 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-wedding-float {
+  animation: wedding-float 3.6s ease-in-out infinite;
+}
+
+.animate-wedding-shimmer {
+  animation: wedding-shimmer 4.5s ease-in-out infinite;
+}
+
+.animate-story-flip {
+  animation: wedding-story-flip 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 3D Scroll Reveal Styles */
+.wedding-reveal-base {
+  transition-property: transform, opacity, filter;
+  transition-duration: 780ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.wedding-reveal-flip-hidden {
+  opacity: 0;
+  transform: perspective(1000px) rotateX(22deg) translateY(34px) scale(0.94);
+  transform-origin: center top;
+}
+
+.wedding-reveal-flip-left-hidden {
+  opacity: 0;
+  transform: perspective(1000px) rotateY(-24deg) translateX(-28px) scale(0.94);
+}
+
+.wedding-reveal-flip-right-hidden {
+  opacity: 0;
+  transform: perspective(1000px) rotateY(24deg) translateX(28px) scale(0.94);
+}
+
+.wedding-reveal-swirl-hidden {
+  opacity: 0;
+  transform: translateY(32px) rotate(-5deg) scale(0.9);
+}
+
+.wedding-reveal-swirl-right-hidden {
+  opacity: 0;
+  transform: translateY(32px) rotate(5deg) scale(0.9);
+}
+
+.wedding-reveal-bloom-hidden {
+  opacity: 0;
+  transform: translateY(28px) scale(0.92);
+  filter: blur(4px);
+}
+
+.wedding-reveal-visible {
+  opacity: 1;
+  transform: perspective(1000px) rotateX(0deg) rotateY(0deg) rotate(0deg) translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
+}
+
+/* Equalizer bars for Mini Music Player */
+@keyframes wedding-eq {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq-1 {
+  animation: wedding-eq 0.8s ease-in-out infinite;
+  transform-origin: bottom;
+}
+.animate-eq-2 {
+  animation: wedding-eq 0.65s ease-in-out 0.15s infinite;
+  transform-origin: bottom;
+}
+.animate-eq-3 {
+  animation: wedding-eq 0.9s ease-in-out 0.3s infinite;
+  transform-origin: bottom;
+}
+.animate-eq-4 {
+  animation: wedding-eq 0.72s ease-in-out 0.1s infinite;
+  transform-origin: bottom;
+}
+
+@keyframes wedding-tap-pulse {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.08);
+  }
+}
+
+.animate-tap-pulse {
+  animation: wedding-tap-pulse 1.6s ease-in-out infinite;
+}

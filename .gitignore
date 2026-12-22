@@ -1,0 +1,27 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js
+/.next/
+/out/
+
+# Production
+/build
+
+# Misc
+.DS_Store
+*.pem
+npm-debug.log*
+yarn-debug.log*
+.env
+.env*.local
+
+# Uploads (local dev fallback)
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
